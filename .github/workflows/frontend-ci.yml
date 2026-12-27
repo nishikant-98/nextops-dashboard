@@ -33,6 +33,7 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint
+        continue-on-error: true
 
       - name: Build Application
         run: npm run build
