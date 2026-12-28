@@ -76,10 +76,10 @@ jobs:
           VM_HOST: ${{ secrets.VM_HOST }}
           VM_USERNAME: ${{ secrets.VM_USERNAME }}
         run: |
-          rsync -avz --delete \
+         sudo rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_rsa" \
             dist/ \
-            ${VM_USERNAME}@${VM_HOST}:/var/www/frontend/
+            ${VM_USERNAME}@${VM_HOST}:/var/www/html/
 
       - name: Verify Deployment
         env:
