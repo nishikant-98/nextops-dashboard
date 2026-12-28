@@ -76,7 +76,7 @@ jobs:
           VM_HOST: ${{ secrets.VM_HOST }}
           VM_USERNAME: ${{ secrets.VM_USERNAME }}
         run: |
-         sudo rsync -avz --delete \
+          rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_rsa" \
             dist/ \
             ${VM_USERNAME}@${VM_HOST}:/var/www/html/
